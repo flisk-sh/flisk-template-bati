@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check e2e timeouts and failure diagnosis
+        run: node scripts/check-e2e-timeout.mjs
       - name: Check README matches service.json
         run: |
           python3 - <<'PY'
