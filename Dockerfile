@@ -3,7 +3,7 @@ FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f
 WORKDIR /work
 RUN npm create bati@0.0.343 app -- --react --hono --skip-git
 WORKDIR /work/app
-RUN npm install && npm run build
+RUN npm install --ignore-scripts && npm run build
 # The generated production server reads PORT and binds all interfaces.
 ENV NODE_ENV=production
 RUN chown -R node:node .
