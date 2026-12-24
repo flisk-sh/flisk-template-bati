@@ -1,0 +1,39 @@
+{
+  "name": "flisk-template-bati",
+  "version": "1.1.0",
+  "private": true,
+  "description": "React + Hono API starter: one server, one address, ready to run and deploy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flisk-sh/flisk-template-bati.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vike dev",
+    "build": "vike build",
+    "start": "tsx server/start.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "vike": "^0.5.1",
+    "vike-react": "^0.6.35"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
