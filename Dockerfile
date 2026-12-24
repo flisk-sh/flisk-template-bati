@@ -11,6 +11,6 @@ COPY --chown=node:node pages ./pages
 COPY --chown=node:node server ./server
 RUN npm run build
 ENV NODE_ENV=production
-HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 CMD nc -z 127.0.0.1 ${PORT:-3000} || exit 1
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 CMD node -e 'fetch("http://127.0.0.1:" + (process.env.PORT || 3000) + (process.env.FLISK_HEALTH_PATH || "/"), { redirect: "manual" }).then(r => process.exit(r.status < 400 ? 0 : 1), () => process.exit(1))'
 # Listens on all interfaces and on the port Flisk assigns in PORT.
 CMD ["npm", "start"]
