@@ -9,9 +9,9 @@
   "webUi": true,
   "template": {
     "id": "bati",
-    "label": "Bati (create-bati, React + Hono)",
+    "label": "React + Hono (create-bati)",
     "upstream": "npm create bati@latest",
-    "description": "A real create-bati app (React + Hono, no database), production build",
-    "notes": "Scaffolder runs at build time; production build; the server reads PORT and binds all interfaces."
+    "description": "A working React app with a Hono API on one address: a page, an API and a test",
+    "notes": "The app's code is in this repository; the image installs from the lockfile and runs the production build. It reads PORT and listens on 0.0.0.0."
   }
 }
